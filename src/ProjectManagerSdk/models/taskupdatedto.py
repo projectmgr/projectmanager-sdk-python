@@ -92,7 +92,16 @@ class TaskUpdateDto:
 
     plannedCost: float | None = None
     """
-    The planned cost for this Task. Cannot be negative.
+    The planned cost for this Task. Cannot be negative or more than
+    90,000,000,000,000. When project costs are on for the workspace, the
+    Task's planned cost is the total of its planned project costs, so a
+    new value can only be set when the Task has no planned project cost,
+    which creates one, or exactly one with a quantity of 1, whose unit
+    cost becomes the value. Any other Task, and any summary Task,
+    refuses it with a 400 and nothing in the request is saved; a value
+    equal to the Task's current planned cost is no change. It needs the
+    "See hourly rates, costs and budgets" permission, and can have at
+    most 2 decimal places.
     """
 
     actualStartDate: str | None = None
@@ -129,6 +138,15 @@ class TaskUpdateDto:
     actualCost: float | None = None
     """
     If set, this represents the actual tracked cost for this Task.
+    Cannot be negative or more than 90,000,000,000,000. When project
+    costs are on for the workspace, the Task's actual cost is the total
+    of its actual project costs, so a new value can only be set when the
+    Task has no actual project cost, which creates one, or exactly one
+    with a quantity of 1, whose unit cost becomes the value. Any other
+    Task, and any summary Task, refuses it with a 400 and nothing in the
+    request is saved; a value equal to the Task's current actual cost is
+    no change. It needs the "See hourly rates, costs and budgets"
+    permission, and can have at most 2 decimal places.
     """
 
     theme: str | None = None
@@ -168,7 +186,13 @@ class TaskUpdateDto:
 
     moveToProject: MoveTaskToProjectDto | None = None
     """
-    Object contains data to move task to another project
+    Object contains data to move task to another project. Moving a Task
+    creates a new Task in the other project and deletes this one, so the
+    Task's id changes: the response's `id` is the new Task's id, and
+    this id no longer finds it. Its assignees, tags, todos, custom field
+    values, comments and files (and its time entries, when kept) move to
+    the new Task; its dependencies are removed. A summary Task can't be
+    moved.
     """
 
 
