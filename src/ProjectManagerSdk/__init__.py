@@ -4,8 +4,10 @@ from ProjectManagerSdk.tools import remove_empty_elements
 # API categories
 from ProjectManagerSdk.clients.apikeyclient import ApiKeyClient
 from ProjectManagerSdk.clients.changesetclient import ChangesetClient
+from ProjectManagerSdk.clients.countryclient import CountryClient
 from ProjectManagerSdk.clients.discussionclient import DiscussionClient
 from ProjectManagerSdk.clients.fileclient import FileClient
+from ProjectManagerSdk.clients.holidaysclient import HolidaysClient
 from ProjectManagerSdk.clients.homefileclient import HomeFileClient
 from ProjectManagerSdk.clients.hourlyrateclient import HourlyRateClient
 from ProjectManagerSdk.clients.hourlyrateperiodclient import HourlyRatePeriodClient
@@ -28,6 +30,13 @@ from ProjectManagerSdk.clients.npttagclient import NptTagClient
 from ProjectManagerSdk.clients.npttodosclient import NptTodosClient
 from ProjectManagerSdk.clients.projectchargecodeclient import ProjectChargeCodeClient
 from ProjectManagerSdk.clients.projectclient import ProjectClient
+from ProjectManagerSdk.clients.projectcostcategoryclient import ProjectCostCategoryClient
+from ProjectManagerSdk.clients.projectcostclient import ProjectCostClient
+from ProjectManagerSdk.clients.projectcostcommentclient import ProjectCostCommentClient
+from ProjectManagerSdk.clients.projectcostfileclient import ProjectCostFileClient
+from ProjectManagerSdk.clients.projectcosthistoryclient import ProjectCostHistoryClient
+from ProjectManagerSdk.clients.projectcosttagclient import ProjectCostTagClient
+from ProjectManagerSdk.clients.projectcostunitclient import ProjectCostUnitClient
 from ProjectManagerSdk.clients.projectcustomerclient import ProjectCustomerClient
 from ProjectManagerSdk.clients.projectfieldclient import ProjectFieldClient
 from ProjectManagerSdk.clients.projectfileclient import ProjectFileClient
@@ -49,6 +58,7 @@ from ProjectManagerSdk.clients.taskassigneeclient import TaskAssigneeClient
 from ProjectManagerSdk.clients.taskclient import TaskClient
 from ProjectManagerSdk.clients.taskfieldclient import TaskFieldClient
 from ProjectManagerSdk.clients.taskfileclient import TaskFileClient
+from ProjectManagerSdk.clients.tasklinkclient import TaskLinkClient
 from ProjectManagerSdk.clients.taskmetadataclient import TaskMetadataClient
 from ProjectManagerSdk.clients.taskrecurrencyclient import TaskRecurrencyClient
 from ProjectManagerSdk.clients.taskstatusclient import TaskStatusClient
@@ -57,6 +67,7 @@ from ProjectManagerSdk.clients.tasktodoclient import TaskTodoClient
 from ProjectManagerSdk.clients.teamsclient import TeamsClient
 from ProjectManagerSdk.clients.timesheetclient import TimesheetClient
 from ProjectManagerSdk.clients.userroleclient import UserRoleClient
+from ProjectManagerSdk.clients.workloadclient import WorkloadClient
 from ProjectManagerSdk.clients.workspaceclient import WorkSpaceClient
 # Data models
 from ProjectManagerSdk.models.addprojectteammembersrequestdto import AddProjectTeamMembersRequestDto
@@ -83,13 +94,17 @@ from ProjectManagerSdk.models.discussioncommentdto import DiscussionCommentDto
 from ProjectManagerSdk.models.discussioncommentfiledto import DiscussionCommentFileDto
 from ProjectManagerSdk.models.discussiondatadto import DiscussionDataDto
 from ProjectManagerSdk.models.discussionemoji import DiscussionEmoji
+from ProjectManagerSdk.models.emojidto import EmojiDto
 from ProjectManagerSdk.models.entitlementdto import EntitlementDto
+from ProjectManagerSdk.models.entityhistorydto import EntityHistoryDto
 from ProjectManagerSdk.models.exportdto import ExportDto
 from ProjectManagerSdk.models.exportduedatefilterdto import ExportDueDateFilterDto
 from ProjectManagerSdk.models.exportpriorityfilterdto import ExportPriorityFilterDto
 from ProjectManagerSdk.models.filedatadto import FileDataDto
 from ProjectManagerSdk.models.filedto import FileDto
 from ProjectManagerSdk.models.globalholidaydto import GlobalHolidayDto
+from ProjectManagerSdk.models.historydatadto import HistoryDataDto
+from ProjectManagerSdk.models.historyuserdto import HistoryUserDto
 from ProjectManagerSdk.models.holidaycreatedto import HolidayCreateDto
 from ProjectManagerSdk.models.holidaydetaildto import HolidayDetailDto
 from ProjectManagerSdk.models.holidaylistitemdto import HolidayListItemDto
@@ -147,6 +162,24 @@ from ProjectManagerSdk.models.projectchangestatusdto import ProjectChangeStatusD
 from ProjectManagerSdk.models.projectchargecodecreatedto import ProjectChargeCodeCreateDto
 from ProjectManagerSdk.models.projectchargecodedto import ProjectChargeCodeDto
 from ProjectManagerSdk.models.projectchargecodeupdatedto import ProjectChargeCodeUpdateDto
+from ProjectManagerSdk.models.projectcostcategorycreatedto import ProjectCostCategoryCreateDto
+from ProjectManagerSdk.models.projectcostcategorydetaildto import ProjectCostCategoryDetailDto
+from ProjectManagerSdk.models.projectcostcategorydto import ProjectCostCategoryDto
+from ProjectManagerSdk.models.projectcostcategoryupdatedto import ProjectCostCategoryUpdateDto
+from ProjectManagerSdk.models.projectcostcommentcreatedto import ProjectCostCommentCreateDto
+from ProjectManagerSdk.models.projectcostcommentdto import ProjectCostCommentDto
+from ProjectManagerSdk.models.projectcostcommentupdatedto import ProjectCostCommentUpdateDto
+from ProjectManagerSdk.models.projectcostcreatedto import ProjectCostCreateDto
+from ProjectManagerSdk.models.projectcostdto import ProjectCostDto
+from ProjectManagerSdk.models.projectcostfiledto import ProjectCostFileDto
+from ProjectManagerSdk.models.projectcostresourcedto import ProjectCostResourceDto
+from ProjectManagerSdk.models.projectcosttagdto import ProjectCostTagDto
+from ProjectManagerSdk.models.projectcosttaskdto import ProjectCostTaskDto
+from ProjectManagerSdk.models.projectcostunitcreatedto import ProjectCostUnitCreateDto
+from ProjectManagerSdk.models.projectcostunitdetaildto import ProjectCostUnitDetailDto
+from ProjectManagerSdk.models.projectcostunitdto import ProjectCostUnitDto
+from ProjectManagerSdk.models.projectcostunitupdatedto import ProjectCostUnitUpdateDto
+from ProjectManagerSdk.models.projectcostupdatedto import ProjectCostUpdateDto
 from ProjectManagerSdk.models.projectcreateaccessdto import ProjectCreateAccessDto
 from ProjectManagerSdk.models.projectcreateaccessmemberdto import ProjectCreateAccessMemberDto
 from ProjectManagerSdk.models.projectcreatedto import ProjectCreateDto
@@ -198,6 +231,9 @@ from ProjectManagerSdk.models.resourceskilldto import ResourceSkillDto
 from ProjectManagerSdk.models.resourceteamdto import ResourceTeamDto
 from ProjectManagerSdk.models.resourceupdatedto import ResourceUpdateDto
 from ProjectManagerSdk.models.resourceworkingdayshours import ResourceWorkingDaysHours
+from ProjectManagerSdk.models.resourceworkloadallocationdto import ResourceWorkloadAllocationDto
+from ProjectManagerSdk.models.resourceworkloadtaskassignmentdto import ResourceWorkloadTaskAssignmentDto
+from ProjectManagerSdk.models.resourceworkloadtaskdetailsdto import ResourceWorkloadTaskDetailsDto
 from ProjectManagerSdk.models.riskassignmentdto import RiskAssignmentDto
 from ProjectManagerSdk.models.riskcreatedto import RiskCreateDto
 from ProjectManagerSdk.models.riskdetailsdto import RiskDetailsDto
@@ -228,6 +264,9 @@ from ProjectManagerSdk.models.taskfieldprojectdto import TaskFieldProjectDto
 from ProjectManagerSdk.models.taskfieldvaluedto import TaskFieldValueDto
 from ProjectManagerSdk.models.taskfieldvaluetaskdto import TaskFieldValueTaskDto
 from ProjectManagerSdk.models.taskfiledto import TaskFileDto
+from ProjectManagerSdk.models.tasklinkcreatedto import TaskLinkCreateDto
+from ProjectManagerSdk.models.tasklinkdto import TaskLinkDto
+from ProjectManagerSdk.models.tasklinkupdatedto import TaskLinkUpdateDto
 from ProjectManagerSdk.models.taskmetadatasearchdto import TaskMetadataSearchDto
 from ProjectManagerSdk.models.taskmetadataupdatedto import TaskMetadataUpdateDto
 from ProjectManagerSdk.models.taskownerdto import TaskOwnerDto
